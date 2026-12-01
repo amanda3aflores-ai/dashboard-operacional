@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Operacional - 01/12/2026</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Segoe UI',sans-serif;
+    }
+
+    body{
+        background:#f4f6f9;
+        padding:20px;
+        color:#333;
+    }
+
+    .header{
+        background:#003366;
+        color:white;
+        padding:20px;
+        border-radius:10px;
+        margin-bottom:20px;
+    }
+
+    .header h1{
+        font-size:28px;
+    }
+
+    .header p{
+        opacity:0.9;
+    }
+
+    .grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+        gap:20px;
+        margin-bottom:20px;
+    }
+
+    .card{
+        background:white;
+        border-radius:10px;
+        padding:20px;
+        box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .card h2{
+        color:#003366;
+        margin-bottom:15px;
+        font-size:20px;
+    }
+
+    .highlight{
+        font-size:40px;
+        font-weight:bold;
+        color:#0078D4;
+    }
+
+    .list{
+        line-height:1.8;
+    }
+
+    .chart{
+        display:flex;
+        align-items:flex-end;
+        gap:30px;
+        padding-top:20px;
+        height:220px;
+    }
+
+    .bar{
+        width:80px;
+        text-align:center;
+    }
+
+    .bar div{
+        background:#0078D4;
+        border-radius:8px 8px 0 0;
+        color:white;
+        font-weight:bold;
+        display:flex;
+        align-items:flex-start;
+        justify-content:center;
+        padding-top:10px;
+    }
+
+    .blue {background:#0078D4 !important;}
+    .orange {background:#FF8C00 !important;}
+    .green {background:#28A745 !important;}
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+        margin-top:10px;
+    }
+
+    th{
+        background:#003366;
+        color:white;
+    }
+
+    th,td{
+        padding:10px;
+        border:1px solid #ddd;
+        text-align:left;
+    }
+
+    .badge{
+        background:#e8f3ff;
+        color:#005a9e;
+        padding:4px 10px;
+        border-radius:20px;
+        font-size:12px;
+        font-weight:bold;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="header">
+    <h1>Dashboard Operacional</h1>
+    <p>01/12/2026 | Últimas 24 Horas</p>
+</div>
+
+<div class="grid">
+
+    <div class="card">
+        <h2>Fabricação</h2>
+        <div class="highlight">43</div>
+        <p>Juntas Soldadas</p>
+    </div>
+
+    <div class="card">
+        <h2>Recebimento de Tubos</h2>
+        <div class="list">
+            <p><strong>B11:</strong> 2 Carretas</p>
+            <p><strong>B9:</strong> 4 Carretas</p>
+            <hr style="margin:10px 0">
+            <strong>Total:</strong> 6 Carretas
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Downtime</h2>
+        <div class="list">
+            <p>🔧 4h00 - 3 Reparos</p>
+            <p>📷 1h30 - Problema Câmera</p>
+            <p>📡 1h20 - TOFS</p>
+            <hr style="margin:10px 0">
+            <strong>Total: 6h50</strong>
+        </div>
+    </div>
+
+</div>
+
+<div class="card" style="margin-bottom:20px;">
+    <h2>Distribuição de Downtime (Horas)</h2>
+
+    <div class="chart">
+        <div class="bar">
+            <div class="blue" style="height:160px;">4,0</div>
+            <p>Reparos</p>
+        </div>
+
+        <div class="bar">
+            <div class="orange" style="height:60px;">1,5</div>
+            <p>Câmera</p>
+        </div>
+
+        <div class="bar">
+            <div class="green" style="height:53px;">1,3</div>
+            <p>TOFS</p>
+        </div>
+    </div>
+</div>
+
+<div class="grid">
+
+    <div class="card">
+        <h2>Offline - Stalk 16 (WAG B9)</h2>
+
+        <h3>Soldas</h3>
+        <ul class="list">
+            <li>W16.34</li>
+            <li>W16.33</li>
+        </ul>
+
+        <br>
+
+        <h3>Revestimento</h3>
+        <ul class="list">
+            <li>W16.33</li>
+            <li>W16.34</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>C&G</h2>
+
+        <p>
+            <span class="badge">1 Stalk</span>
+        </p>
+
+        <br>
+
+        <strong>Stalk 15</strong>
+    </div>
+
+</div>
+
+<div class="card">
+    <h2>Movimentações (Rollerboxing)</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Destino</th>
+                <th>Atividade</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Para C&G</td>
+                <td>Stalk 15 do D/E para a SL e da SL para D/E</td>
+            </tr>
+
+            <tr>
+                <td>Para Offline</td>
+                <td>Stalk 7 (PROD B9) do D/E para a SL</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
